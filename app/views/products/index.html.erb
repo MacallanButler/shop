@@ -1,0 +1,14 @@
+<h1>All Products</h1>
+
+<%= link_to "View Categories", categories_path %>
+
+<div>
+  <% @products.each do |product| %>
+    <div style="border: 1px solid #ccc; padding: 10px; margin: 10px 0;">
+      <h2><%= link_to product.name, product_path(product) %></h2>
+      <p><%= product.description %></p>
+      <p><strong>Price: $<%= product.price %></strong></p>
+      <p>Category: <%= link_to product.category.name, category_path(product.category) %></p>
+    </div>
+  <% end %>
+</div>
